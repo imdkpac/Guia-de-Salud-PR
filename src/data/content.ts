@@ -44,11 +44,12 @@ export const specialtyGroups: SpecialtyGroup[] = [
         ),
       },
       {
-        name: 'HIMA San Pablo Caguas',
+        name: 'Hospital Pavia Caguas',
         town: bi('Caguas', 'Caguas'),
+        phone: '(787) 653-3434',
         note: bi(
-          'Hospital regional con programa cardiovascular al este del área metro.',
-          'Regional hospital with a cardiovascular program east of the metro area.'
+          'Hospital regional al este del área metro con emergencias 24/7 y servicios de cardiología. Antes HIMA San Pablo Caguas (cerró en 2023).',
+          'Regional hospital east of the metro area with a 24/7 ER and cardiology services. Formerly HIMA San Pablo Caguas (closed in 2023).'
         ),
       },
       {
@@ -221,8 +222,8 @@ export const regionGroups: RegionGroup[] = [
     region: bi('Este', 'East'),
     hospitals: [
       { name: 'Hospital UPR Dr. Federico Trilla', town: 'Carolina' },
-      { name: 'HIMA San Pablo Cupey', town: 'San Juan (Cupey)' },
-      { name: 'HIMA San Pablo Humacao', town: 'Humacao' },
+      { name: 'Hospital San Gerardo', town: 'San Juan (Cupey)' },
+      { name: 'Hospital Menonita Humacao', town: 'Humacao' },
     ],
   },
   {
@@ -246,7 +247,7 @@ export const regionGroups: RegionGroup[] = [
     hospitals: [
       { name: 'Doctors’ Center Hospital (Orlando Health)', town: 'Manatí / Bayamón / San Juan' },
       { name: 'Manatí Medical Center Dr. Otero', town: 'Manatí' },
-      { name: 'HIMA San Pablo Caguas', town: 'Caguas' },
+      { name: 'Hospital Pavia Caguas', town: 'Caguas' },
     ],
   },
 ]
