@@ -1,253 +1,541 @@
 import { bi, type Bi } from '@/lib/i18n'
 
 /* ------------------------------------------------------------------ */
-/* Hospital directory — descriptive, publicly known capabilities only. */
-/* Verify plan participation directly with the hospital and your plan. */
+/* Hospital directory. Every facility re-verified October 2026 against */
+/* official hospital sources, federal CMS records and Puerto Rico      */
+/* press. Descriptive, publicly known capabilities only — verify plan  */
+/* participation directly with the hospital and your plan.             */
 /* ------------------------------------------------------------------ */
 
-export interface HospitalEntry {
+export const VERIFIED_LABEL = bi('Verificado: octubre 2026', 'Verified: October 2026')
+
+/* Heart attack & stroke: time-critical capabilities only. Every claim */
+/* below was verified with official sources before publishing.         */
+
+export interface EmergencyFacility {
   name: string
   town: Bi
+  capabilities: Bi[]
   phone?: string
-  note: Bi
 }
 
-export interface SpecialtyGroup {
-  id: string
-  label: Bi
-  icon: string
-  entries: HospitalEntry[]
-}
-
-export const specialtyGroups: SpecialtyGroup[] = [
+export const heartAttackFacilities: EmergencyFacility[] = [
   {
-    id: 'cardiac',
-    label: bi('Corazón (cardiología)', 'Heart (cardiology)'),
-    icon: 'heart',
-    entries: [
-      {
-        name: 'Centro Cardiovascular de Puerto Rico y del Caribe',
-        town: bi('Centro Médico, Río Piedras', 'Centro Médico, Río Piedras'),
-        phone: '(787) 754-8500',
-        note: bi(
-          'Hospital dedicado al corazón dentro del Centro Médico. Único programa de trasplante de corazón en el Caribe.',
-          'Dedicated heart hospital within the Medical Center. The only heart transplant program in the Caribbean.'
-        ),
-      },
-      {
-        name: 'Auxilio Centro Cardiovascular — Hospital Auxilio Mutuo',
-        town: bi('San Juan (Hato Rey)', 'San Juan (Hato Rey)'),
-        phone: '(787) 758-2000',
-        note: bi(
-          'Centro cardiovascular dentro del hospital privado más grande de la isla.',
-          'Cardiovascular center inside the island’s largest private hospital.'
-        ),
-      },
-      {
-        name: 'Hospital Pavia Caguas',
-        town: bi('Caguas', 'Caguas'),
-        phone: '(787) 653-3434',
-        note: bi(
-          'Hospital regional al este del área metro con emergencias 24/7 y servicios de cardiología. Antes HIMA San Pablo Caguas (cerró en 2023).',
-          'Regional hospital east of the metro area with a 24/7 ER and cardiology services. Formerly HIMA San Pablo Caguas (closed in 2023).'
-        ),
-      },
-      {
-        name: 'Hospital Pavia Santurce',
-        town: bi('San Juan (Santurce)', 'San Juan (Santurce)'),
-        note: bi(
-          'Hospital general con servicios de cardiología e intervencionismo.',
-          'General hospital with cardiology and interventional services.'
-        ),
-      },
+    name: 'Centro Cardiovascular de Puerto Rico y del Caribe',
+    town: bi('Río Piedras, San Juan', 'Río Piedras, San Juan'),
+    capabilities: [
+      bi(
+        'Sala de emergencias cardiovascular 24/7 con cardiólogos intervencionistas y cirujanos de guardia.',
+        '24/7 cardiovascular emergency room with interventional cardiologists and surgeons on site.'
+      ),
+      bi(
+        'Único programa de trasplante de corazón de Puerto Rico y el Caribe.',
+        'Puerto Rico and the Caribbean\u2019s only heart transplant program.'
+      ),
     ],
+    phone: '(787) 754-8500',
   },
   {
-    id: 'cancer',
-    label: bi('Cáncer (oncología)', 'Cancer (oncology)'),
-    icon: 'ribbon',
-    entries: [
-      {
-        name: 'Hospital Oncológico Dr. Isaac González Martínez',
-        town: bi('Centro Médico, San Juan', 'Centro Médico, San Juan'),
-        note: bi(
-          'Hospital del gobierno dedicado exclusivamente al cáncer; parte del complejo del Centro Médico.',
-          'Government hospital dedicated exclusively to cancer; part of the Medical Center complex.'
-        ),
-      },
-      {
-        name: 'Auxilio Centro de Cáncer y Centro de Radioterapia',
-        town: bi('San Juan (Hato Rey)', 'San Juan (Hato Rey)'),
-        phone: '(787) 758-2000',
-        note: bi(
-          'Centro de cáncer, radioterapia y programa de trasplante de médula ósea en Auxilio Mutuo.',
-          'Cancer center, radiotherapy and bone marrow transplant program at Auxilio Mutuo.'
-        ),
-      },
+    name: 'Hospital Auxilio Mutuo',
+    town: bi('Hato Rey, San Juan', 'Hato Rey, San Juan'),
+    capabilities: [
+      bi(
+        'Programa de dolor de pecho: respuesta cardiovascular 24/7 desde tu llegada a la sala de emergencias.',
+        'Chest pain program: 24/7 cardiovascular response from the moment you reach the ER.'
+      ),
+      bi(
+        'Cateterismo cardiaco, electrofisiología y cirugía cardiovascular.',
+        'Cardiac catheterization, electrophysiology and cardiovascular surgery.'
+      ),
     ],
+    phone: '(787) 758-2000',
   },
   {
-    id: 'neuro',
-    label: bi('Neurología y derrame cerebral', 'Neurology & stroke'),
-    icon: 'brain',
-    entries: [
-      {
-        name: 'Centro Médico de Puerto Rico — Hospital Universitario de Adultos',
-        town: bi('Río Piedras', 'Río Piedras'),
-        note: bi(
-          'Principal centro académico de la isla: neurología, neurocirugía y manejo de derrame cerebral.',
-          'The island’s main academic center: neurology, neurosurgery and stroke care.'
-        ),
-      },
-      {
-        name: 'Hospital Auxilio Mutuo — Departamento de Neurología',
-        town: bi('San Juan (Hato Rey)', 'San Juan (Hato Rey)'),
-        phone: '(787) 758-2000',
-        note: bi(
-          'Departamento de neurología y centro neurodiagnóstico en hospital privado.',
-          'Neurology department and neurodiagnostic center in a private hospital.'
-        ),
-      },
+    name: 'Hospital Damas',
+    town: bi('Ponce', 'Ponce'),
+    capabilities: [
+      bi(
+        'Programa STEMI 24/7: angioplastia de emergencia en 90 minutos o menos durante un infarto.',
+        '24/7 STEMI program: emergency angioplasty within 90 minutes during a heart attack.'
+      ),
+      bi(
+        'Cardiología intervencional y estructural (TAVR) y cirugía cardiovascular.',
+        'Interventional and structural cardiology (TAVR) and cardiovascular surgery.'
+      ),
     ],
+    phone: '(787) 840-8686',
   },
   {
-    id: 'lung',
-    label: bi('Pulmón: EPOC, asma, neumonía', 'Lung: COPD, asthma, pneumonia'),
-    icon: 'lungs',
-    entries: [
-      {
-        name: 'Hospital Auxilio Mutuo — Neumología y Centro de Desórdenes del Sueño',
-        town: bi('San Juan (Hato Rey)', 'San Juan (Hato Rey)'),
-        phone: '(787) 758-2000',
-        note: bi(
-          'Neumólogos, estudios del sueño y cirugía de cáncer de pulmón.',
-          'Pulmonologists, sleep studies and lung cancer surgery.'
-        ),
-      },
-      {
-        name: 'Centro Médico de Puerto Rico — Hospital Universitario',
-        town: bi('Río Piedras', 'Río Piedras'),
-        note: bi(
-          'Neumología académica y cuidado intensivo para condiciones pulmonares complejas.',
-          'Academic pulmonology and intensive care for complex lung conditions.'
-        ),
-      },
-      {
-        name: 'Mayagüez Medical Center',
-        town: bi('Mayagüez', 'Mayagüez'),
-        phone: '(787) 652-9200',
-        note: bi(
-          'Referencia regional del oeste con neumólogos y evaluación de EPOC.',
-          'Western regional referral center with pulmonologists and COPD care.'
-        ),
-      },
+    name: 'Centro Médico Menonita Cayey',
+    town: bi('Cayey', 'Cayey'),
+    capabilities: [
+      bi(
+        'Acreditado para angioplastia primaria (ICP) 24/7 — Chest Pain Center de la American College of Cardiology.',
+        'Accredited for 24/7 primary PCI angioplasty \u2014 an American College of Cardiology Chest Pain Center.'
+      ),
+      bi(
+        'Acreditado por la Comisión Conjunta; parte del Sistema de Salud Menonita.',
+        'Joint Commission-accredited; part of the Menonita Health System.'
+      ),
     ],
-  },
-  {
-    id: 'pediatric',
-    label: bi('Niños (pediatría)', 'Children (pediatrics)'),
-    icon: 'baby',
-    entries: [
-      {
-        name: 'Hospital Pediátrico Universitario Dr. Antonio Ortiz',
-        town: bi('Centro Médico, San Juan', 'Centro Médico, San Juan'),
-        phone: '(787) 474-0333',
-        note: bi(
-          'El hospital universitario pediátrico de referencia para toda la isla.',
-          'The island’s referral university pediatric hospital.'
-        ),
-      },
-      {
-        name: 'Auxilio Pediátrico — Hospital Auxilio Mutuo',
-        town: bi('San Juan (Hato Rey)', 'San Juan (Hato Rey)'),
-        phone: '(787) 758-2000',
-        note: bi(
-          'Emergencia pediátrica con pediatras 24/7, NICU y PICU.',
-          'Pediatric ER staffed 24/7, plus NICU and PICU.'
-        ),
-      },
-    ],
-  },
-  {
-    id: 'trauma',
-    label: bi('Trauma y emergencias graves', 'Trauma & severe emergencies'),
-    icon: 'siren',
-    entries: [
-      {
-        name: 'Centro de Trauma — Centro Médico de Puerto Rico',
-        town: bi('Río Piedras', 'Río Piedras'),
-        note: bi(
-          'Centro de trauma de referencia para la isla. En una emergencia que amenaza la vida, llama al 9-1-1.',
-          'The island’s referral trauma center. For life-threatening emergencies, call 9-1-1.'
-        ),
-      },
-    ],
-  },
-  {
-    id: 'veterans',
-    label: bi('Veteranos', 'Veterans'),
-    icon: 'shield',
-    entries: [
-      {
-        name: 'VA Caribbean Healthcare System (Hospital de Veteranos)',
-        town: bi('San Juan', 'San Juan'),
-        note: bi(
-          'Sistema de salud federal para veteranos elegibles, con clínicas en varias regiones.',
-          'Federal health system for eligible veterans, with clinics across several regions.'
-        ),
-      },
-    ],
+    phone: '(787) 535-1001',
   },
 ]
 
-/* Regional anchor hospitals — general care by area. */
+export const cathLabMore = bi(
+  'Otras salas de cateterismo en la isla (confirma el horario de emergencias con el hospital): Mayagüez Medical Center (Mayagüez), Hospital Pavía Arecibo (Arecibo), Hospital Pavia Santurce (San Juan), Hospital Pavia Caguas (Caguas), Centro Médico Episcopal San Lucas (Ponce) y cirugía cardiovascular en el Hospital Menonita Caguas (Caguas).',
+  'Other catheterization labs on the island (confirm emergency hours with the hospital): Mayag\u00fcez Medical Center (Mayag\u00fcez), Hospital Pav\u00eda Arecibo (Arecibo), Hospital Pavia Santurce (San Juan), Hospital Pavia Caguas (Caguas), Centro M\u00e9dico Episcopal San Lucas (Ponce), and cardiovascular surgery at Hospital Menonita Caguas (Caguas).'
+)
+
+export const strokeFacilities: EmergencyFacility[] = [
+  {
+    name: 'Hospital Menonita Caguas',
+    town: bi('Caguas', 'Caguas'),
+    capabilities: [
+      bi(
+        'Centro Comprensivo Avanzado de Stroke y Neurociencias — la acreditación de stroke más alta otorgada en Puerto Rico (Comisión Conjunta, 2025).',
+        'Advanced Comprehensive Stroke & Neuroscience Center \u2014 the highest stroke accreditation awarded in Puerto Rico (Joint Commission, 2025).'
+      ),
+      bi(
+        'UCI neurológica reconocida internacionalmente (Society of Critical Care Medicine).',
+        'Internationally recognized neurological ICU (Society of Critical Care Medicine).'
+      ),
+    ],
+    phone: '(787) 653-0550',
+  },
+  {
+    name: 'Hospital Universitario de Adulto (Centro Médico)',
+    town: bi('Río Piedras, San Juan', 'Río Piedras, San Juan'),
+    capabilities: [
+      bi(
+        'Tratamiento neuroendovascular de stroke 24/7 (Centro Cerebrovascular): trombólisis y procedimientos que solo se ofrecen aquí en la isla.',
+        '24/7 neuroendovascular stroke treatment (Cerebrovascular Center): thrombolysis and procedures offered only here on the island.'
+      ),
+      bi(
+        'El campus comparte una sola sala de emergencias, abierta 24/7.',
+        'The campus shares a single ER, open 24/7.'
+      ),
+    ],
+    phone: '(787) 777-3535',
+  },
+  {
+    name: 'Auxilio Mutuo San Pablo',
+    town: bi('Bayamón', 'Bayam\u00f3n'),
+    capabilities: [
+      bi(
+        'Centro Primario de Stroke certificado por la Comisión Conjunta (2025).',
+        'Joint Commission-certified Primary Stroke Center (2025).'
+      ),
+      bi(
+        'Sala de emergencias 24/7 con emergenciólogos de guardia.',
+        '24/7 emergency room with emergency physicians on site.'
+      ),
+    ],
+    phone: '(787) 620-4747',
+  },
+  {
+    name: 'Hospital Menonita Ponce',
+    town: bi('Ponce', 'Ponce'),
+    capabilities: [
+      bi(
+        'Centro Primario de Stroke certificado por la Comisión Conjunta (2025).',
+        'Joint Commission-certified Primary Stroke Center (2025).'
+      ),
+      bi(
+        'Primera unidad especializada de stroke del sur de Puerto Rico.',
+        'Southern Puerto Rico\u2019s first dedicated stroke unit.'
+      ),
+    ],
+    phone: '(787) 848-2100',
+  },
+]
+
+/* Centro Médico de Puerto Rico — a campus of specialized hospitals,   */
+/* not a single hospital.                                              */
+
+export interface CampusInstitution {
+  name: string
+  knownFor: Bi
+}
+
+export const centroMedico = {
+  phone: '(787) 777-3535',
+  address: 'Av. Am\u00e9rico Miranda, Bo. Monacillos, R\u00edo Piedras, San Juan, PR 00921',
+  institutions: [
+    {
+      name: 'Hospital Universitario de Adulto',
+      knownFor: bi(
+        'Hospital público de referencia para adultos y principal centro de enseñanza de la medicina en la isla.',
+        'Public referral hospital for adults and the island\u2019s main teaching hospital.'
+      ),
+    },
+    {
+      name: 'Hospital de Trauma',
+      knownFor: bi(
+        'El único centro de trauma de Puerto Rico (designación estatal de Nivel I, adultos y niños), con equipo 24/7.',
+        'Puerto Rico\u2019s only trauma center (state-designated Level I, adults and children), staffed 24/7.'
+      ),
+    },
+    {
+      name: 'Hospital Pediátrico Universitario Dr. Antonio Ortiz',
+      knownFor: bi(
+        'El hospital de referencia para niños de toda la isla.',
+        'The island\u2019s referral hospital for children.'
+      ),
+    },
+    {
+      name: 'Centro Comprensivo de Cáncer de la UPR',
+      knownFor: bi(
+        'El centro público de cáncer de Puerto Rico (antes Hospital Oncológico Dr. Isaac González Martínez).',
+        'Puerto Rico\u2019s public cancer center (formerly Hospital Oncol\u00f3gico Dr. Isaac Gonz\u00e1lez Mart\u00ednez).'
+      ),
+    },
+    {
+      name: 'Hospital Industrial de Puerto Rico',
+      knownFor: bi(
+        'El único hospital de la isla dedicado a accidentes de trabajo y enfermedades ocupacionales.',
+        'The island\u2019s only hospital dedicated to work accidents and occupational illness.'
+      ),
+    },
+    {
+      name: 'Hospital de Psiquiatría Dr. Ramón Fernández Marina',
+      knownFor: bi(
+        'Hospital público de salud mental (antes conocido como Instituto de Psiquiatría).',
+        'Public mental health hospital (formerly known as the Institute of Psychiatry).'
+      ),
+    },
+    {
+      name: 'Hospital Municipal de San Juan Dr. Rafael López Nussa',
+      knownFor: bi(
+        'Hospital de la Ciudad Capital, ubicado dentro del campus y en remodelación.',
+        'The Capital City\u2019s hospital, located inside the campus and being renovated.'
+      ),
+    },
+  ] as CampusInstitution[],
+}
+
+/* Regional directory — active hospitals only.                         */
+
+export interface DirectoryHospital {
+  name: string
+  town: Bi
+  er24: boolean
+  publicHosp?: boolean
+  services: Bi[]
+  phone?: string
+  address?: string
+  note?: Bi
+}
+
 export interface RegionGroup {
   region: Bi
-  hospitals: { name: string; town: string }[]
+  hospitals: DirectoryHospital[]
 }
 
 export const regionGroups: RegionGroup[] = [
   {
     region: bi('Área Metro', 'Metro Area'),
     hospitals: [
-      { name: 'Hospital Auxilio Mutuo', town: 'San Juan' },
-      { name: 'Auxilio Mutuo San Pablo', town: 'Bayamón' },
-      { name: 'Ashford Presbyterian Community Hospital', town: 'San Juan (Condado)' },
-      { name: 'Hospital del Maestro', town: 'San Juan (Hato Rey)' },
-      { name: 'Hospital Pavia', town: 'San Juan (Santurce / Hato Rey)' },
-      { name: 'Centro Médico de Puerto Rico', town: 'Río Piedras' },
+      {
+        name: 'Hospital Auxilio Mutuo',
+        town: bi('San Juan (Hato Rey)', 'San Juan (Hato Rey)'),
+        er24: true,
+        services: [
+          bi(
+            'Programa de dolor de pecho con respuesta cardiovascular 24/7 desde la sala de emergencias.',
+            'Chest pain program with 24/7 cardiovascular response starting in the ER.'
+          ),
+          bi('Cateterismo cardiaco, electrofisiología y cirugía cardiovascular.', 'Cardiac catheterization, electrophysiology and heart surgery.'),
+          bi('Emergencia pediátrica con NICU y PICU.', 'Pediatric ER with NICU and PICU.'),
+          bi('Centro de cáncer certificado QOPI — el único de Puerto Rico.', 'QOPI-certified cancer center \u2014 the only one in Puerto Rico.'),
+        ],
+        note: bi(
+          'El hospital privado más grande de la isla; acreditado por la Comisión Conjunta.',
+          'The island\u2019s largest private hospital; Joint Commission-accredited.'
+        ),
+        phone: '(787) 758-2000',
+        address: '715 Av. Ponce de Le\u00f3n, San Juan, PR 00917',
+      },
+      {
+        name: 'Auxilio Mutuo San Pablo',
+        town: bi('Bayamón', 'Bayam\u00f3n'),
+        er24: true,
+        services: [
+          bi('Centro Primario de Stroke certificado por la Comisión Conjunta (2025).', 'Joint Commission-certified Primary Stroke Center (2025).'),
+          bi('Hospital general con más de 20 especialidades.', 'Full-service community hospital with 20+ specialties.'),
+        ],
+        phone: '(787) 620-4747',
+        address: 'Calle Santa Cruz #70, Bayam\u00f3n, PR 00961',
+      },
+      {
+        name: 'Ashford Presbyterian Community Hospital',
+        town: bi('San Juan (Condado)', 'San Juan (Condado)'),
+        er24: true,
+        services: [
+          bi('Sala de emergencias designada para la zona turística: aeropuerto, muelles y hoteles.', 'ER designated for the tourism district: airport, cruise docks and hotels.'),
+          bi('Unidad de cuidados intensivos neonatales (NICU) Nivel 3.', 'Level 3 neonatal intensive care unit (NICU).'),
+        ],
+        phone: '(787) 721-2160',
+        address: '1451 Av. Ashford, San Juan, PR 00907',
+      },
+      {
+        name: 'Hospital Pavia Santurce',
+        town: bi('San Juan (Santurce)', 'San Juan (Santurce)'),
+        er24: true,
+        services: [
+          bi('Primer centro de Puerto Rico certificado para TAVI: válvula aórtica sin cirugía abierta.', 'Puerto Rico\u2019s first certified TAVI center: aortic valve replacement without open surgery.'),
+          bi('Cirugía cardiaca mínimamente invasiva y cardiología intervencionista.', 'Minimally invasive heart surgery and interventional cardiology.'),
+        ],
+        phone: '(787) 641-1616',
+        address: '1462 Calle Prof. Augusto Rodr\u00edguez, San Juan, PR 00910',
+      },
+      {
+        name: 'Hospital Pavia Hato Rey',
+        town: bi('San Juan (Hato Rey)', 'San Juan (Hato Rey)'),
+        er24: false,
+        services: [
+          bi('Hospital especializado en salud mental (desde febrero 2025).', 'Specialty mental health hospital (since February 2025).'),
+          bi('Sala estabilizadora para emergencias psiquiátricas.', 'Stabilization unit for psychiatric emergencies.'),
+        ],
+        note: bi(
+          'Ya no es un hospital general: no tiene sala de emergencias médicas.',
+          'No longer a general hospital: it has no medical emergency room.'
+        ),
+        phone: '(787) 641-2323',
+        address: '435 Av. Ponce de Le\u00f3n, San Juan, PR 00919',
+      },
+      {
+        name: 'Hospital San Gerardo',
+        town: bi('San Juan (Cupey)', 'San Juan (Cupey)'),
+        er24: true,
+        services: [
+          bi('Hospital general comunitario con sala de emergencias.', 'Community general hospital with an emergency room.'),
+        ],
+        note: bi(
+          'Reabierto bajo nueva administración en las antiguas facilidades de HIMA San Pablo Cupey.',
+          'Reopened under new management in the former HIMA San Pablo Cupey facilities.'
+        ),
+        phone: '(787) 761-8383',
+        address: 'Carr. 844 Km 0.5, Cupey Bajo, San Juan, PR 00928',
+      },
+      {
+        name: 'VA Caribbean Healthcare System (Hospital de Veteranos)',
+        town: bi('San Juan', 'San Juan'),
+        er24: true,
+        publicHosp: true,
+        services: [
+          bi('Sistema de salud federal para veteranos elegibles, con hospital en San Juan y clínicas regionales.', 'Federal health system for eligible veterans, with a San Juan hospital and regional clinics.'),
+        ],
+        note: bi(
+          'Solo atiende veteranos elegibles inscritos en el VA.',
+          'Serves enrolled, eligible veterans only.'
+        ),
+        phone: '(787) 641-7582',
+        address: '10 Calle Casia, San Juan, PR 00921',
+      },
     ],
   },
   {
     region: bi('Este', 'East'),
     hospitals: [
-      { name: 'Hospital UPR Dr. Federico Trilla', town: 'Carolina' },
-      { name: 'Hospital San Gerardo', town: 'San Juan (Cupey)' },
-      { name: 'Hospital Menonita Humacao', town: 'Humacao' },
+      {
+        name: 'Hospital UPR Dr. Federico Trilla',
+        town: bi('Carolina', 'Carolina'),
+        er24: true,
+        publicHosp: true,
+        services: [
+          bi('Hospital público y de enseñanza de la Universidad de Puerto Rico.', 'Public teaching hospital of the University of Puerto Rico.'),
+          bi('Sala de emergencias 24/7, maternidad y pediatría.', '24/7 ER, maternity and pediatrics.'),
+        ],
+        phone: '(787) 757-1800',
+        address: 'Carretera 3 Km 8.3, Ave. 65 de Infanter\u00eda, Carolina, PR 00984',
+      },
+      {
+        name: 'Hospital Menonita Humacao',
+        town: bi('Humacao', 'Humacao'),
+        er24: true,
+        services: [
+          bi('71 camas: UCI, quirófanos, imágenes y pediatría.', '71 beds: ICU, operating rooms, imaging and pediatrics.'),
+          bi('Sala de emergencias con emergenciólogos y pediatras de guardia.', 'ER staffed with emergency physicians and pediatricians.'),
+        ],
+        note: bi(
+          'En las antiguas facilidades del Hospital Oriente; adquirido por el Sistema Menonita en 2020.',
+          'In the former Hospital Oriente building; acquired by the Menonita system in 2020.'
+        ),
+        phone: '(787) 852-0505',
+        address: 'Ave. Font Martelo #300 (PR-198), Humacao, PR 00792',
+      },
+      {
+        name: 'Hospital Menonita Caguas',
+        town: bi('Caguas', 'Caguas'),
+        er24: true,
+        services: [
+          bi('Primer Centro Comprensivo Avanzado de Stroke y Neurociencias de Puerto Rico (Comisión Conjunta, 2025).', 'Puerto Rico\u2019s first Advanced Comprehensive Stroke & Neuroscience Center (Joint Commission, 2025).'),
+          bi('UCI neurológica reconocida internacionalmente y cirugía cardiovascular y torácica.', 'Internationally recognized neurological ICU plus cardiovascular and thoracic surgery.'),
+        ],
+        note: bi(
+          'El Sistema Menonita es dueño de la aseguradora Plan de Salud Menonita, una de las administradoras del Plan Vital.',
+          'The Menonita system owns the Plan de Salud Menonita insurer, one of the Plan Vital administrators.'
+        ),
+        phone: '(787) 653-0550',
+        address: 'Carr. 172, Urb. Turabo Gardens, Caguas, PR 00725',
+      },
+      {
+        name: 'Hospital Pavia Caguas',
+        town: bi('Caguas', 'Caguas'),
+        er24: true,
+        services: [
+          bi('Sala de emergencias 24/7 para adultos y niños.', '24/7 ER for adults and children.'),
+          bi('Cardiología intervencionista: cateterismo cardiaco y angioplastia coronaria.', 'Interventional cardiology: cardiac catheterization and coronary angioplasty.'),
+        ],
+        note: bi(
+          'En las antiguas facilidades de HIMA San Pablo Caguas, adquiridas por Metro Pavia en 2023.',
+          'In the former HIMA San Pablo Caguas facilities, acquired by Metro Pavia in 2023.'
+        ),
+        phone: '(787) 653-3434',
+        address: '100 Ave. Luis Mu\u00f1oz Mar\u00edn, Caguas, PR 00726',
+      },
     ],
   },
   {
     region: bi('Sur', 'South'),
     hospitals: [
-      { name: 'Hospital Damas', town: 'Ponce' },
-      { name: 'Hospital Episcopal San Lucas', town: 'Ponce' },
-      { name: 'Hospital San Cristóbal', town: 'Ponce' },
+      {
+        name: 'Hospital Damas',
+        town: bi('Ponce', 'Ponce'),
+        er24: true,
+        services: [
+          bi('Programa STEMI 24/7: angioplastia de emergencia en 90 minutos o menos.', '24/7 STEMI program: emergency angioplasty within 90 minutes or less.'),
+          bi('Cardiología intervencional y estructural (TAVR) y cirugía cardiovascular.', 'Interventional and structural cardiology (TAVR) and cardiovascular surgery.'),
+        ],
+        note: bi(
+          'El servicio de obstetricia cerró en 2024; el resto del hospital opera con normalidad.',
+          'The obstetrics unit closed in 2024; the rest of the hospital operates normally.'
+        ),
+        phone: '(787) 840-8686',
+        address: '2213 Ponce By-Pass (PR-2), Ponce, PR 00717',
+      },
+      {
+        name: 'Centro Médico Episcopal San Lucas',
+        town: bi('Ponce', 'Ponce'),
+        er24: true,
+        services: [
+          bi('Instituto Cardiovascular: el grupo de electrofisiología más grande de la isla.', 'Cardiovascular Institute: the island\u2019s largest electrophysiology group.'),
+          bi('Hospital académico terciario con emergencias de adultos y de niños 24/7.', 'Academic tertiary hospital with 24/7 adult and pediatric ERs.'),
+        ],
+        phone: '(787) 844-2080',
+        address: 'Ave. Tito Castro #917, Ponce, PR 00733',
+      },
+      {
+        name: 'Hospital Menonita Ponce',
+        town: bi('Ponce (Coto Laurel)', 'Ponce (Coto Laurel)'),
+        er24: true,
+        services: [
+          bi('Centro Primario de Stroke certificado por la Comisión Conjunta (2025).', 'Joint Commission-certified Primary Stroke Center (2025).'),
+          bi('Primera unidad especializada de stroke del sur de Puerto Rico.', 'Southern Puerto Rico\u2019s first dedicated stroke unit.'),
+        ],
+        note: bi(
+          'Antes Hospital San Cristóbal; parte del Sistema Menonita desde 2022.',
+          'Formerly Hospital San Crist\u00f3bal; part of the Menonita system since 2022.'
+        ),
+        phone: '(787) 848-2100',
+        address: 'Calle Acerola, Coto Laurel, Ponce, PR 00780',
+      },
     ],
   },
   {
     region: bi('Oeste', 'West'),
     hospitals: [
-      { name: 'Mayagüez Medical Center', town: 'Mayagüez' },
-      { name: 'Hospital San Antonio', town: 'Mayagüez' },
-      { name: 'Hospital La Concepción', town: 'San Germán' },
+      {
+        name: 'Mayagüez Medical Center',
+        town: bi('Mayagüez', 'Mayag\u00fcez'),
+        er24: true,
+        services: [
+          bi('Tres laboratorios de cateterismo (incluido uno híbrido) y cirugía cardiovascular.', 'Three cardiac cath labs (including one hybrid) and cardiovascular surgery.'),
+          bi('Cardiología intervencional y electrofisiología; referido regional del oeste.', 'Interventional cardiology and electrophysiology; the west\u2019s regional referral hospital.'),
+        ],
+        note: bi('Acreditado por la Comisión Conjunta.', 'Joint Commission-accredited.'),
+        phone: '(787) 652-9200',
+        address: 'Ave. Hostos #410, Mayag\u00fcez, PR 00680',
+      },
+      {
+        name: 'Mayagüez Medical Center San Antonio',
+        town: bi('Mayagüez', 'Mayag\u00fcez'),
+        er24: true,
+        services: [
+          bi('Maternidad, neonatología y la primera UCI pediátrica del oeste.', 'Maternity, neonatology and the west\u2019s first pediatric ICU.'),
+          bi('Atención general para adultos y niños.', 'General care for adults and children.'),
+        ],
+        note: bi(
+          'Antes Hospital San Antonio: estuvo a punto de cerrar en 2025 y hoy lo opera Mayagüez Medical Center tras una inversión de $10 millones.',
+          'Formerly Hospital San Antonio: it nearly closed in 2025 and is now run by Mayag\u00fcez Medical Center after a $10M investment.'
+        ),
+        address: 'Calle Ram\u00f3n Emeterio Betances #18 Norte, Mayag\u00fcez, PR 00680',
+      },
+      {
+        name: 'Hospital La Concepción',
+        town: bi('San Germán', 'San Germ\u00e1n'),
+        er24: true,
+        services: [
+          bi('Tres salas de emergencia 24/7: San Germán, Hormigueros y Sabana Grande.', 'Three 24/7 ERs: San Germ\u00e1n, Hormigueros and Sabana Grande.'),
+          bi('Hospital general que sirve el suroeste.', 'General hospital serving the southwest.'),
+        ],
+        phone: '(787) 892-1860',
+        address: 'Carr. 2 Km 173.4, San Germ\u00e1n, PR 00683',
+      },
     ],
   },
   {
     region: bi('Norte / Centro', 'North / Central'),
     hospitals: [
-      { name: 'Doctors’ Center Hospital (Orlando Health)', town: 'Manatí / Bayamón / San Juan' },
-      { name: 'Manatí Medical Center Dr. Otero', town: 'Manatí' },
-      { name: 'Hospital Pavia Caguas', town: 'Caguas' },
+      {
+        name: "Doctors' Center Hospital (Orlando Health)",
+        town: bi('Manatí (campus en Bayamón, Carolina, Dorado y San Juan)', 'Manat\u00ed (campuses in Bayam\u00f3n, Carolina, Dorado and San Juan)'),
+        er24: true,
+        services: [
+          bi('Sala de emergencias 24/7 en Manatí y en Bayamón.', '24/7 ERs in Manat\u00ed and Bayam\u00f3n.'),
+          bi('Centro oncológico (Doctors\u2019 Cancer Center) y cirugía hepatobiliar.', 'Cancer center (Doctors\u2019 Cancer Center) and hepatobiliary surgery.'),
+        ],
+        phone: '(787) 853-3322',
+        address: 'Marginal Carr. 2 Km 47.7, Manat\u00ed, PR 00674',
+      },
+      {
+        name: 'Manatí Medical Center Dr. Otero',
+        town: bi('Manatí', 'Manat\u00ed'),
+        er24: true,
+        services: [
+          bi('Cirugía robótica y más de 40 años de servicio.', 'Robotic surgery and 40+ years of service.'),
+          bi('Parte del Grupo Hospitalario Quirós.', 'Part of the Quir\u00f3s Hospital Group.'),
+        ],
+        phone: '(787) 621-3700',
+        address: 'Calle Hern\u00e1ndez Carri\u00f3n, Urb. Atenas, Manat\u00ed, PR 00674',
+      },
+      {
+        name: 'Centro Médico Menonita Cayey',
+        town: bi('Cayey', 'Cayey'),
+        er24: true,
+        services: [
+          bi('Angioplastia primaria 24/7: Chest Pain Center acreditado por la ACC.', '24/7 primary angioplasty: ACC-accredited Chest Pain Center.'),
+          bi('Cirugía bariátrica con acreditación continua desde 2001 y cirugía robótica.', 'Bariatric surgery continuously accredited since 2001, plus robotic surgery.'),
+        ],
+        phone: '(787) 535-1001',
+        address: 'Carr. 14 Km 3.1, Cayey, PR 00737',
+      },
+      {
+        name: 'Hospital Pavía Arecibo',
+        town: bi('Arecibo', 'Arecibo'),
+        er24: true,
+        services: [
+          bi('Pavía Cardiovascular Center: unidad de cateterismo y cirugía cardiovascular.', 'Pavia Cardiovascular Center: catheterization lab and cardiovascular surgery.'),
+          bi('Sala de emergencias 24/7 para adultos.', '24/7 adult ER.'),
+        ],
+        note: bi(
+          'Antiguo hospital público Dr. Cayetano Coll y Toste, hoy parte de Metro Pavia.',
+          'The former public Dr. Cayetano Coll y Toste hospital, now part of Metro Pavia.'
+        ),
+        phone: '(787) 650-7272',
+        address: 'Carr. 129 Km 1.0, Arecibo, PR 00612',
+      },
     ],
   },
 ]
